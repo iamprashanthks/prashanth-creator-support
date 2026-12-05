@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Supporters ❤️ — Prashanth K.S</title>
+    <meta name="description"
+        content="Public leaderboard celebrating the wonderful supporters who help keep Prashanth's tools free for everyone." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col justify-between">
+
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <a href="/" class="flex items-center gap-3 min-w-0 group">
+                <div class="w-9 h-9 rounded-full overflow-hidden border border-slate-200 bg-amber-50 flex-shrink-0">
+                    <img src="/assets/profile.jpg" alt="Prashanth K.S" class="w-full h-full object-cover"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                    <div
+                        class="hidden w-full h-full flex items-center justify-center bg-amber-500 text-white font-heading font-bold text-xs">
+                        PK
+                    </div>
+                </div>
+                <span
+                    class="font-heading font-bold text-slate-900 text-base sm:text-lg tracking-tight truncate group-hover:text-amber-600 transition-colors">
+                    Support Prashanth
+                </span>
+            </a>
+
+            <a href="/"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-amber-500 text-white hover:bg-amber-600 transition-all flex-shrink-0 shadow-2xs">
+                <span>Support Now</span>
+                <span>💛</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+        <div class="text-center space-y-2.5 max-w-lg mx-auto">
+            <h1 class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">
+                People Who Make It Possible ❤️
+            </h1>
+            <p class="text-sm text-slate-600 leading-relaxed">
+                Every contribution, big or small, helps keep my projects free and growing. This leaderboard celebrates
+                the wonderful people who support my journey.
+            </p>
+        </div>
+
+        <div id="leaderboardLoading" class="space-y-3">
+            <div class="h-20 bg-white rounded-2xl border border-slate-200/80 animate-pulse"></div>
+            <div class="h-20 bg-white rounded-2xl border border-slate-200/80 animate-pulse"></div>
+            <div class="h-20 bg-white rounded-2xl border border-slate-200/80 animate-pulse"></div>
+        </div>
+
+        <div id="leaderboardEmpty"
+            class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3">
+            <div class="text-3xl">🌱</div>
+            <h2 class="font-heading font-bold text-lg text-slate-900">Be the First Supporter!</h2>
+            <p class="text-sm text-slate-500 max-w-sm mx-auto">
+                No verified contributions yet. Your support will be celebrated right here at the top of the leaderboard.
+            </p>
+            <div class="pt-2">
+                <a href="/"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm transition-colors">
+                    Support Prashanth 💛
+                </a>
+            </div>
+        </div>
+
+        <div id="leaderboardError"
+            class="hidden bg-rose-50 rounded-2xl border border-rose-200 p-6 text-center text-sm text-rose-700">
+            Unable to load supporters at the moment. Please refresh the page shortly.
+        </div>
+
+        <div id="leaderboardList" class="hidden space-y-3"></div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200/80 mt-12">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 py-8 text-center space-y-4">
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">
+                <span class="text-emerald-600 font-bold">✓</span>
+                <span>Direct support &bull; No creator-platform commission</span>
+            </div>
+            <div class="space-y-1">
+                <p class="text-sm font-semibold text-slate-800">Built with ❤️ by Prashanth K.S</p>
+                <p class="text-xs text-slate-500">Supporting independent development and free tools.</p>
+            </div>
+            <nav
+                class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-slate-500 pt-2">
+                <a href="/" class="hover:text-slate-900 transition-colors">Home</a>
+                <a href="/supporters.html" class="hover:text-slate-900 transition-colors">My Supporters</a>
+                <a href="/privacy.html" class="hover:text-slate-900 transition-colors">Privacy Policy</a>
+                <a href="/terms.html" class="hover:text-slate-900 transition-colors">Terms</a>
+                <a href="/refunds.html" class="hover:text-slate-900 transition-colors">Refund &amp; Payment Info</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="/js/leaderboard.js"></script>
+</body>
+
+</html>

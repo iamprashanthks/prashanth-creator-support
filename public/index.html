@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support Prashanth K.S — Building Free Tools. Powered by Your Support.</title>
+    <meta name="description"
+        content="Voluntarily support Prashanth K.S, an independent developer building free online tools like Easy Resume AI and AstroAnimate." />
+
+    <!-- Typography: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Official Razorpay Checkout SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.94) translateY(8px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-animate {
+            animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes checkPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        .animate-check {
+            animation: checkPulse 1.8s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-100 selection:text-amber-900">
+
+    <!-- 1. NAVIGATION BAR -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Left: Circular Profile Photo + Branding -->
+            <a href="/" class="flex items-center gap-3 min-w-0 group">
+                <div
+                    class="w-9 h-9 rounded-full overflow-hidden border border-slate-200 bg-amber-50 flex-shrink-0 shadow-xs">
+                    <img id="navProfileImg" src="/assets/profile.jpg" alt="Prashanth K.S"
+                        class="w-full h-full object-cover"
+                        onerror="this.style.display='none'; document.getElementById('navFallbackAvatar').classList.remove('hidden');" />
+                    <div id="navFallbackAvatar"
+                        class="hidden w-full h-full flex items-center justify-center bg-amber-500 text-white font-heading font-bold text-xs">
+                        PK
+                    </div>
+                </div>
+                <span id="navBrandTitle"
+                    class="font-heading font-bold text-slate-900 text-base sm:text-lg tracking-tight truncate group-hover:text-amber-600 transition-colors">
+                    Support Prashanth
+                </span>
+            </a>
+
+            <!-- Right: My Supporters Leaderboard Button -->
+            <a href="/supporters.html"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200/80 hover:bg-amber-100 hover:border-amber-300 transition-all flex-shrink-0 shadow-2xs">
+                <span>My Supporters</span>
+                <span aria-hidden="true">❤️</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. MAIN CONTENT CONTAINER -->
+    <main class="flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+
+        <!-- Philosophy Banner Pill -->
+        <div class="text-center">
+            <span
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-600 shadow-2xs">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span id="philosophyTagline">Building Free Tools. Powered by Your Support.</span>
+            </span>
+        </div>
+
+        <!-- CREATOR PROFILE CARD -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+            <!-- Banner Image Area -->
+            <div
+                class="relative h-32 sm:h-44 w-full bg-gradient-to-r from-amber-100 via-orange-50 to-amber-100 overflow-hidden">
+                <img id="creatorBannerImg" src="/assets/banner.jpg" alt="Prashanth K.S Creator Banner"
+                    class="w-full h-full object-cover" onerror="this.style.display='none';" />
+            </div>
+
+            <!-- Profile Details -->
+            <div class="px-5 sm:px-8 pb-6 sm:pb-8">
+                <!-- Overlapping Circular Avatar -->
+                <div class="relative -mt-12 sm:-mt-14 mb-4 flex items-end justify-between">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-white shadow-md border border-slate-100">
+                        <div
+                            class="w-full h-full rounded-full overflow-hidden bg-amber-50 flex items-center justify-center">
+                            <img id="cardProfileImg" src="/assets/profile.jpg" alt="Prashanth K.S"
+                                class="w-full h-full object-cover"
+                                onerror="this.style.display='none'; document.getElementById('cardFallbackAvatar').classList.remove('hidden');" />
+                            <div id="cardFallbackAvatar"
+                                class="hidden w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-400 to-amber-600 text-white font-heading font-extrabold text-2xl sm:text-3xl">
+                                PK
+                            </div>
+                        </div>
+                    </div>
+
+                    <span class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                        100% Voluntary Support
+                    </span>
+                </div>
+
+                <!-- Creator Name -->
+                <h1 id="creatorName"
+                    class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">
+                    Prashanth K.S
+                </h1>
+                <p class="text-xs sm:text-sm font-medium text-amber-700 mt-0.5">
+                    Independent Developer &bull; Free Web Tools &amp; Open Resources
+                </p>
+
+                <!-- Creator Description -->
+                <div id="creatorBio" class="mt-4 space-y-2.5 text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                    <p>Hey, I'm Prashanth! I'm an independent developer building useful online tools that everyone can
+                        access for free.</p>
+                    <p>Every project takes time, effort, and resources to build and maintain. Your support helps me
+                        cover AI API costs, hosting expenses, develop new features, and keep these tools free for
+                        everyone.</p>
+                    <p>If something I've built has helped you, consider supporting my journey. Every little contribution
+                        makes a difference.</p>
+                </div>
+
+                <!-- Clickable Project Badges -->
+                <div class="mt-5 pt-4 border-t border-slate-100">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">
+                        Free Projects Built &amp; Maintained
+                    </p>
+                    <div id="projectBadgesContainer" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTRIBUTION CARD -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                <div>
+                    <h2 class="font-heading font-bold text-lg sm:text-xl text-slate-900">
+                        Support My Work
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                        Choose an amount to help keep my tools free for everyone.
+                    </p>
+                </div>
+
+                <!-- INR / USD Currency Toggle -->
+                <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/70 self-start sm:self-auto"
+                    role="group" aria-label="Select Currency">
+                    <button type="button" id="btnCurrencyINR" onclick="setCurrency('INR')"
+                        class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-xs">
+                        🇮🇳 INR (₹)
+                    </button>
+                    <button type="button" id="btnCurrencyUSD" onclick="setCurrency('USD')"
+                        class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900">
+                        🌎 USD ($)
+                    </button>
+                </div>
+            </div>
+
+            <!-- USD Gateway Status Notice -->
+            <div id="usdNoticeBanner"
+                class="hidden mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+                <strong>International Cards (USD):</strong> International card acceptance is currently awaiting merchant
+                bank activation. You can switch to <strong>INR (₹)</strong> for instant UPI &amp; domestic card support.
+            </div>
+
+            <!-- Contribution Form -->
+            <form id="supportForm" novalidate class="space-y-5">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+                        Select Contribution Amount (<span id="activeCurrencyLabel">INR</span>)
+                    </label>
+                    <div id="presetGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5"></div>
+                </div>
+
+                <div>
+                    <label for="customAmountInput" class="sr-only">Custom Amount</label>
+                    <div class="relative">
+                        <span id="currencySymbolPrefix"
+                            class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500 font-semibold text-base pointer-events-none">
+                            ₹
+                        </span>
+                        <input type="number" id="customAmountInput" inputmode="decimal" step="any"
+                            placeholder="Enter custom amount"
+                            class="w-full pl-9 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50/60 text-slate-900 font-medium text-sm sm:text-base focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition-all" />
+                    </div>
+                    <p id="amountErrorMsg" class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
+                </div>
+
+                <div class="space-y-3 pt-1">
+                    <div>
+                        <label for="supporterName" class="block text-xs font-medium text-slate-600 mb-1">
+                            Your Name or Display Name <span class="text-slate-400">(optional — shown on
+                                leaderboard)</span>
+                        </label>
+                        <input type="text" id="supporterName" maxlength="60"
+                            placeholder="e.g., Rahul, Sarah, or leave blank for Anonymous Supporter"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition-all" />
+                    </div>
+
+                    <div>
+                        <label for="supporterMessage" class="block text-xs font-medium text-slate-600 mb-1">
+                            Words of Encouragement <span class="text-slate-400">(optional)</span>
+                        </label>
+                        <textarea id="supporterMessage" rows="3" maxlength="280"
+                            placeholder="Say something nice or mention which tool helped you..."
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition-all resize-none"></textarea>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start gap-3">
+                    <div class="text-amber-600 mt-0.5 flex-shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                    </div>
+                    <p id="checkoutMethodHint" class="text-xs text-slate-600 leading-relaxed">
+                        <strong>INR Checkout:</strong> Supports instant UPI QR scan (GPay, PhonePe, Paytm), UPI apps,
+                        NetBanking, and Indian Cards via verified payment gateway.
+                    </p>
+                </div>
+
+                <button type="submit" id="paySubmitBtn"
+                    class="w-full py-3.5 px-6 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white font-heading font-bold text-base shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                    <span id="payBtnText">Support with ₹100</span>
+                    <svg id="payBtnSpinner" class="hidden w-5 h-5 animate-spin text-white" fill="none"
+                        viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                        </circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                    </svg>
+                </button>
+
+                <p class="text-[11px] text-center text-slate-400 leading-normal">
+                    Contributions are voluntary personal gifts to support independent software development and do not
+                    grant equity, commercial licenses, or tax-deductible charity receipts.
+                </p>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- 3. FOOTER -->
+    <footer class="bg-white border-t border-slate-200/80 mt-12">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 py-8 text-center space-y-4">
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">
+                <span class="text-emerald-600 font-bold">✓</span>
+                <span id="footerPlatformBadge">Direct support &bull; No creator-platform commission</span>
+            </div>
+
+            <div class="space-y-1">
+                <p id="footerMainText" class="text-sm font-semibold text-slate-800">
+                    Built with ❤️ by Prashanth K.S
+                </p>
+                <p id="footerSubText" class="text-xs text-slate-500">
+                    Supporting independent development and free tools.
+                </p>
+            </div>
+
+            <nav
+                class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-slate-500 pt-2">
+                <a href="/" class="hover:text-slate-900 transition-colors">Home</a>
+                <a href="/supporters.html" class="hover:text-slate-900 transition-colors">My Supporters</a>
+                <a href="/privacy.html" class="hover:text-slate-900 transition-colors">Privacy Policy</a>
+                <a href="/terms.html" class="hover:text-slate-900 transition-colors">Terms</a>
+                <a href="/refunds.html" class="hover:text-slate-900 transition-colors">Refund &amp; Payment Info</a>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- 4. PAYMENT STATUS & VERIFIED SUCCESS MODAL -->
+    <div id="paymentModalOverlay"
+        class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+        role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div
+            class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-xl border border-slate-100 modal-animate relative">
+            <button type="button" onclick="closePaymentModal()" aria-label="Close modal"
+                class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+                ✕
+            </button>
+
+            <!-- STATE A: VERIFIED SUCCESS -->
+            <div id="modalStateSuccess" class="hidden text-center space-y-4">
+                <div
+                    class="w-16 h-16 mx-auto rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center animate-check">
+                    <svg class="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+
+                <div>
+                    <span
+                        class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold uppercase tracking-wide mb-1.5">
+                        Payment Successful
+                    </span>
+                    <h3 id="modalTitle" class="font-heading font-extrabold text-xl sm:text-2xl text-slate-900">
+                        Thank You for Your Support! 💛
+                    </h3>
+                </div>
+
+                <div
+                    class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 text-left space-y-2 text-xs sm:text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Contribution:</span>
+                        <span id="receiptAmount" class="font-bold text-slate-900">₹100</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Supporter:</span>
+                        <span id="receiptName" class="font-semibold text-slate-800">Anonymous Supporter</span>
+                    </div>
+                    <div id="receiptMessageRow" class="hidden pt-1.5 border-t border-slate-200/70">
+                        <span class="text-slate-500 block text-xs mb-0.5">Message:</span>
+                        <p id="receiptMessage" class="text-slate-700 italic text-xs"></p>
+                    </div>
+                    <div class="flex justify-between pt-1.5 border-t border-slate-200/70 text-xs">
+                        <span class="text-slate-500">Reference ID:</span>
+                        <span id="receiptRef" class="font-mono text-slate-700">—</span>
+                    </div>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-slate-500">Date &amp; Time:</span>
+                        <span id="receiptDate" class="text-slate-700">—</span>
+                    </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Your kindness means a lot! Your contribution has been successfully received through the payment
+                    gateway.
+                    Your support helps me continue building free tools, maintain existing projects, and create more
+                    useful resources for everyone.
+                    Thank you for being part of this journey!
+                </p>
+
+                <p class="text-xs font-semibold text-slate-800 pt-1">
+                    With gratitude,<br />Prashanth K.S ❤️
+                </p>
+
+                <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+                    <a href="/supporters.html"
+                        class="flex-1 py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm text-center transition-colors">
+                        View Leaderboard 🏆
+                    </a>
+                    <button type="button" onclick="closePaymentModal()"
+                        class="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition-colors">
+                        Done
+                    </button>
+                </div>
+            </div>
+
+            <!-- STATE B: PENDING VERIFICATION -->
+            <div id="modalStatePending" class="hidden text-center space-y-4 py-2">
+                <div
+                    class="w-14 h-14 mx-auto rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center">
+                    <svg class="w-7 h-7 text-amber-600 animate-spin" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                        </circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                    </svg>
+                </div>
+                <h3 class="font-heading font-bold text-lg text-slate-900">
+                    Verifying Payment Status...
+                </h3>
+                <p id="pendingStatusText" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    We are confirming your transaction with the payment gateway. Please do not close this window yet.
+                </p>
+                <p class="text-xs font-mono text-slate-400" id="pendingOrderRef"></p>
+            </div>
+
+            <!-- STATE C: FAILED / CANCELLED / UNVERIFIED -->
+            <div id="modalStateError" class="hidden text-center space-y-4 py-2">
+                <div
+                    class="w-14 h-14 mx-auto rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center">
+                    <svg class="w-7 h-7 text-rose-600" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </div>
+                <h3 id="errorModalHeading" class="font-heading font-bold text-lg text-slate-900">
+                    Payment Not Completed
+                </h3>
+                <p id="errorModalMessage" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Your payment was cancelled or could not be verified. No amount has been recorded.
+                </p>
+                <div class="pt-2 flex gap-2.5">
+                    <button type="button" onclick="closePaymentModal()"
+                        class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-colors">
+                        Try Again
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+
+</html>
