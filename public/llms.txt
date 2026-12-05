@@ -1,0 +1,27 @@
+# Support Prashanth K.S
+
+> Official creator support page for Prashanth K.S, an independent software developer from India building free online tools and open resources for everyone.
+
+## About the Creator
+- **Name:** Prashanth K.S
+- **Role:** Independent Developer
+- **Location:** India
+- **Tagline:** Building Free Tools. Powered by Your Support.
+- **Purpose:** Voluntary contributions help cover AI API costs, hosting expenses, feature development, and ongoing maintenance so tools remain free for all users.
+
+## Free Projects Built & Maintained
+- [Easy Resume AI](https://easyresume-ai.vercel.app/): Free online AI-powered resume builder.
+- **AstroAnimate:** Free web animation tool maintained by Prashanth K.S.
+
+## Supporting Prashanth K.S
+- **Support Page:** https://prashanth-creator-support.vercel.app/
+- **Public Supporters Leaderboard:** https://prashanth-creator-support.vercel.app/supporters
+- **Model:** 100% voluntary personal gifts with direct support and zero creator-platform commission.
+- **INR (₹) Support:** Presets of ₹50, ₹100, ₹250, ₹500, ₹1,000 (or custom amount ₹10 – ₹1,00,000) via UPI QR (GPay, PhonePe, Paytm), UPI apps, NetBanking, and Indian Cards through Razorpay.
+- **USD ($) Support:** Presets of $5, $10, $25, $50, $100 (or custom amount $1 – $1,000) via international cards (Visa, Mastercard, Amex) once international gateway activation is enabled.
+- **Privacy & Attribution:** Supporters can optionally share a display name and message on the public leaderboard or contribute as an Anonymous Supporter.
+
+## Policies & Pages
+- [Privacy Policy](https://prashanth-creator-support.vercel.app/privacy)
+- [Terms & Conditions](https://prashanth-creator-support.vercel.app/terms)
+- [Refund & Payment Information](https://prashanth-creator-support.vercel.app/refunds)

@@ -6,7 +6,7 @@ window.CREATOR_CONFIG = {
         tagline: "Building Free Tools. Powered by Your Support.",
         // Place your actual images in /public/assets/ with these names (or update paths here)
         profileImage: "/assets/profile.jpg",
-        bannerImage: "/assets/banner.jpg",
+        bannerImage: "/assets/banner.png",
         bio: [
             "Hey, I'm Prashanth! I'm an independent developer building useful online tools that everyone can access for free.",
             "Every project takes time, effort, and resources to build and maintain. Your support helps me cover AI API costs, hosting expenses, develop new features, and keep these tools free for everyone.",
@@ -41,7 +41,7 @@ window.CREATOR_CONFIG = {
         USD: {
             symbol: "$",
             code: "USD",
-            presets: [1, 2, 5, 10, 20],
+            presets: [5, 10, 25, 50, 100],
             defaultAmount: 5,
             min: 1,
             max: 1000,
